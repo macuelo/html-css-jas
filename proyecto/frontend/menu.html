@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<script>
+    if (localStorage.getItem("modo") === "oscuro") {
+        document.documentElement.classList.add("dark-mode");
+    }
+</script>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - RescateFood</title>
+    <link rel="stylesheet" href="css/a.css">
+</head>
+
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">🥗 RescateFood</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="menu.html">Menú</a></li>
+                    <li><a href="formPedido.html">Pedido</a></li>
+                    <li><a href="ofertas.html">Ofertas</a></li>
+                    <li><a href="pedidos.html">Mis Pedidos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Menú de Comidas Disponibles</h1>
+        <p>Productos rescatados hoy - ¡aprovecha antes de que se acaben!</p>
+
+        <button id="btnNuevo" class="btn">
+            ➕ Agregar Platillo
+        </button>
+
+        <!-- GRID de productos -->
+        <div class="grid-comidas" id="gridComidas">
+
+        </div>
+    </main>
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <h2>Nuevo Platillo</h2>
+
+            <input type="text" id="txtNombre" placeholder="Nombre">
+
+            <textarea id="txtDescripcion" placeholder="Descripción">
+            </textarea>
+
+            <input type="number" id="txtPrecioOriginal" placeholder="Precio Original">
+
+            <input type="number" id="txtPrecioDescuento" placeholder="Precio Oferta">
+
+            <input type="file" id="txtImagen" accept="image/*">
+
+            <button id="guardarPlato">
+
+                Guardar
+
+            </button>
+
+            <button id="cerrarModal">
+
+                Cancelar
+
+            </button>
+
+        </div>v
+
+    </div>
+
+    <script src="js/menu.js"></script>
+    <button id="modoOscuro">🌙 Modo oscuro</button>
+
+    <script src="js/darkmode.js"></script>
+
+    <footer>
+        <p>© 2026 RescateFood</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,836 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg,
+            #f5f7f5 0%,
+            #e1e2e1 50%,
+            #cdcecd 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: grid;
+    /* ← Cambia de flex a grid */
+    grid-template-rows: auto 1fr auto;
+    /* ← Agrega esto */
+
+}
+
+
+
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    flex: 1;
+    animation: fadeIn 0.8s ease-out;
+}
+
+
+header {
+    background: linear-gradient(135deg, #2e7d32 60%, #43a047 80%, #1b5e20 100%);
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #ff6f00;
+    transform: translateY(-3px);
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+h1,
+h2 {
+    color: #2e7d32;
+    margin-bottom: 1rem;
+}
+
+/* GRID PARA TARJETAS DE COMIDAS*/
+.grid-comidas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    position: relative;
+    transition: transform 0.3s ease;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #66bb6a, #503e31);
+    border-radius: 12px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.precio-original {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 0.5rem;
+}
+
+.precio-descuento {
+    color: #ff6f00;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.urgencia {
+    display: inline-block;
+    background: #ff1744;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    animation: parpadeo 1.5s infinite;
+}
+
+@keyframes parpadeo {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/*  BOTONES*/
+.btn {
+    background: linear-gradient(135deg, #ff8f00, #ff6f00, #e65100);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 4px rgba(255, 111, 0, 0.3);
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #e65100, #ff6f00, #ff8f00);
+    transform: scale(0.80);
+    box-shadow: 0 6px 15px rgba(255, 111, 0, 0.5);
+}
+
+.btn-secundario {
+    background-color: #2e7d32;
+}
+
+.btn-secundario:hover {
+    background-color: #1b5e20;
+}
+
+/*    FORMULARIOS */
+.form-container {
+    max-width: 450px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2e7d32;
+    outline: none;
+    box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);
+}
+
+/* TABLAS*/
+.tabla-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #2e7d32;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f1f8e9;
+}
+
+.estado {
+    padding: 0.3rem 0.7rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.estado-enviado {
+    background: #c8e6c9;
+    color: #1b5e20;
+}
+
+.estado-proceso {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.estado-preparando {
+    background: #bbdefb;
+    color: #0d47a1;
+}
+
+/* HERO (INDEX)*/
+.hero {
+    background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 2.5rem;
+}
+
+/* FOOTER (FLEXBOX)*/
+footer {
+    background: linear-gradient(135deg, #1b5e20 0%, #0d3d14 100%);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-content a {
+    color: #a5d6a7;
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+
+.footer-content a:hover {
+    color: #ff6f00;
+}
+
+/*    MEDIA QUERIES (RESPONSIVE)*/
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    th,
+    td {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .form-container {
+        padding: 1.5rem;
+    }
+}
+
+/* ========================================
+   🆕 GRID ESPECÍFICO POR PÁGINA
+   (Estrategia 2)
+======================================== */
+
+/* --- 1. Grid general del body (todas las páginas) --- */
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    /* header ocupa lo que necesita */
+    /* main ocupa el espacio restante */
+    /* footer ocupa lo que necesita */
+}
+
+/* --- 2. INDEX: Grid para las cajas de información --- */
+.grid-bienvenida {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.grid-bienvenida .info-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--borde-radio);
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease;
+}
+
+.grid-bienvenida .info-box:hover {
+    transform: translateY(-5px);
+}
+
+/* --- 3. REGISTRAR: Grid de 2 columnas para el formulario --- */
+.form-grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-grid-2col .full-width {
+    grid-column: 1 / -1;
+    /* ocupa las 2 columnas */
+}
+
+/* --- 4. FORM_PEDIDO: Grid para organizar campos --- */
+.form-pedido-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: var(--borde-radio);
+    box-shadow: var(--sombra);
+}
+
+.form-pedido-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.form-pedido-grid h1 {
+    grid-column: 1 / -1;
+}
+
+.form-pedido-grid .btn-container {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* --- 5. PEDIDOS: Grid para tabla + resumen lateral --- */
+.pedidos-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.resumen-pedidos {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--borde-radio);
+    box-shadow: var(--sombra);
+    height: fit-content;
+}
+
+/* --- 6. OFERTAS: Grid con oferta destacada --- */
+.ofertas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.oferta-destacada {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #ff6f00, #ff8f00);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.oferta-destacada h3,
+.oferta-destacada .precio-original,
+.oferta-destacada .precio-descuento {
+    color: white;
+}
+
+/* ========================================
+   🆕 MEDIA QUERIES PARA LOS NUEVOS GRIDS
+======================================== */
+@media (max-width: 768px) {
+
+    /* INDEX: las cajas pasan a 1 columna */
+    .grid-bienvenida {
+        grid-template-columns: 1fr;
+    }
+
+    /* REGISTRAR: formulario pasa a 1 columna */
+    .form-grid-2col {
+        grid-template-columns: 1fr;
+    }
+
+    /* FORM_PEDIDO: pasa a 1 columna */
+    .form-pedido-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* PEDIDOS: tabla y resumen en columna */
+    .pedidos-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* OFERTAS: la destacada ocupa 1 columna */
+    .oferta-destacada {
+        grid-column: span 1;
+    }
+}
+
+
+
+
+/*mensaje de error forms */
+.mensaje-error {
+    color: #e53935;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-error {
+    border: 2px solid #e53935;
+}
+
+.input-correcto {
+    border: 2px solid #43a047;
+}
+
+
+
+
+
+.card {
+    position: relative;
+}
+
+.etiqueta-oferta {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff3b30;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    animation: parpadear 1s infinite;
+    z-index: 10;
+}
+
+
+
+@keyframes parpadear {
+
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .2;
+        transform: scale(1.1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+
+
+/*modal*/
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: rgba(0, 0, 0, .6);
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 999;
+
+}
+
+.modal-content {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    width: 400px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.img-plato {
+
+    width: 100%;
+
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+
+
+/* ========================================
+   🌙 MODO OSCURO
+======================================== */
+
+.dark-mode {
+    background: #121714;
+    color: #eeeeee;
+    transition: .4s;
+}
+
+
+/* HEADER */
+.dark-mode header {
+    background: linear-gradient(135deg,
+            #1b5e20 0%,
+            #103b18 60%,
+            #0b2b12 100%);
+}
+
+
+/* NAV */
+.dark-mode nav a {
+    color: #e8f5e9;
+}
+
+.dark-mode nav a:hover {
+    background-color: #ff6f00;
+}
+
+
+/* TITULOS */
+.dark-mode h1,
+.dark-mode h2 {
+    color: #81c784;
+}
+
+
+/* CONTENEDORES BLANCOS */
+.dark-mode .card,
+.dark-mode .form-container,
+.dark-mode .tabla-container,
+.dark-mode .form-pedido-grid,
+.dark-mode .resumen-pedidos,
+.dark-mode .grid-bienvenida .info-box {
+
+    background: #1e2420;
+    color: #eeeeee;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .5);
+
+}
+
+
+/* BORDE ANIMADO DE CARD */
+.dark-mode .card::before {
+
+    background: linear-gradient(135deg,
+            #81c784,
+            #4e342e);
+
+}
+
+
+/* INPUTS */
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+
+    background: #252b27;
+    color: white;
+    border: 1px solid #556b5c;
+
+}
+
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+
+    color: #aaa;
+
+}
+
+
+/* TABLAS */
+
+.dark-mode th {
+
+    background: #1b5e20;
+    color: white;
+
+}
+
+
+.dark-mode td {
+
+    border-bottom: 1px solid #333;
+
+}
+
+
+.dark-mode tr:hover {
+
+    background: #26352a;
+
+}
+
+
+/* HERO */
+
+.dark-mode .hero {
+
+    background: linear-gradient(135deg,
+            #388e3c,
+            #1b5e20);
+
+}
+
+
+/* PRECIOS */
+
+.dark-mode .precio-original {
+
+    color: #aaa;
+
+}
+
+
+.dark-mode .precio-descuento {
+
+    color: #ff9800;
+
+}
+
+
+/* ESTADOS */
+
+.dark-mode .estado-enviado {
+
+    background: #1b5e20;
+    color: #a5d6a7;
+
+}
+
+
+.dark-mode .estado-proceso {
+
+    background: #5d4037;
+    color: #ffcc80;
+
+}
+
+
+.dark-mode .estado-preparando {
+
+    background: #0d47a1;
+    color: #bbdefb;
+
+}
+
+
+/* FOOTER */
+
+.dark-mode footer {
+
+    background: linear-gradient(135deg,
+            #0b2b12,
+            #07140a);
+
+}
+
+
+/* Botón modo oscuro */
+
+#modoOscuro {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #222;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .3s;
+    z-index: 9999;
+}
+
+#modoOscuro:hover {
+    background: #444;
+}
